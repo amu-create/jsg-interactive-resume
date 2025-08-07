@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전서기 | AI Creative Director & Digital Alchemist</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="particles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="quantum-loader">
+                <div class="quantum-ring"></div>
+                <div class="quantum-ring"></div>
+                <div class="quantum-ring"></div>
+            </div>
+            <h2 class="loading-text">INITIALIZING CREATIVE MATRIX...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-status">Loading AI Systems... <span id="loading-percent">0%</span></p>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-outer"></div>
+    <div class="cursor-inner"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- Particle System Background -->
+    <canvas id="particle-canvas"></canvas>
+    <div class="noise-overlay"></div>
+    
+    <!-- Navigation Menu -->
+    <nav class="floating-nav">
+        <div class="nav-item" data-section="hero">
+            <span class="nav-icon">🚀</span>
+            <span class="nav-text">HOME</span>
+        </div>
+        <div class="nav-item" data-section="about">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">ABOUT</span>
+        </div>
+        <div class="nav-item" data-section="skills">
+            <span class="nav-icon">⚡</span>
+            <span class="nav-text">SKILLS</span>
+        </div>
+        <div class="nav-item" data-section="experience">
+            <span class="nav-icon">💼</span>
+            <span class="nav-text">EXPERIENCE</span>
+        </div>
+        <div class="nav-item" data-section="ai-showcase">
+            <span class="nav-icon">🤖</span>
+            <span class="nav-text">AI WORKS</span>
+        </div>
+        <div class="nav-item" data-section="contact">
+            <span class="nav-icon">📡</span>
+            <span class="nav-text">CONTACT</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="section hero-section">
+        <div class="hero-background">
+            <div class="grid-overlay"></div>
+            <div class="hologram-effect"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="glitch-container">
+                <h1 class="hero-title glitch-text" data-text="전서기">
+                    <span class="glitch-layer">전</span>
+                    <span class="glitch-layer">서</span>
+                    <span class="glitch-layer">기</span>
+                </h1>
+            </div>
+            
+            <div class="hero-subtitle">
+                <div class="typewriter-container">
+                    <span class="typewriter-text" id="typewriter"></span>
+                    <span class="typewriter-cursor">_</span>
+                </div>
+            </div>
+            
+            <div class="hero-description">
+                <p class="cyber-text">
+                    <span class="highlight-text">AI CREATIVE DIRECTOR</span> × 
+                    <span class="highlight-text">DIGITAL ALCHEMIST</span> × 
+                    <span class="highlight-text">FUTURE ARCHITECT</span>
+                </p>
+            </div>
+            
+            <div class="hero-cta">
+                <button class="quantum-button" onclick="scrollToSection('about')">
+                    <span class="button-text">ENTER THE MATRIX</span>
+                    <div class="button-particles"></div>
+                </button>
+            </div>
+        </div>
+        
+        <div class="floating-elements">
+            <div class="floating-cube">
+                <div class="cube-face front">AI</div>
+                <div class="cube-face back">ML</div>
+                <div class="cube-face left">LLM</div>
+                <div class="cube-face right">CV</div>
+                <div class="cube-face top">NLP</div>
+                <div class="cube-face bottom">DL</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="section-header">
+            <h2 class="section-title neon-text">
+                <span class="title-char">A</span>
+                <span class="title-char">B</span>
+                <span class="title-char">O</span>
+                <span class="title-char">U</span>
+                <span class="title-char">T</span>
+                <span class="title-char"> </span>
+                <span class="title-char">M</span>
+                <span class="title-char">E</span>
+            </h2>
+        </div>
+        
+        <div class="about-content">
+            <div class="profile-card">
+                <div class="profile-image-container">
+                    <div class="image-frame">
+                        <div class="image-glitch">
+                            <!-- 프로필 이미지 대체 (SVG 아바타 또는 이니셜) -->
+                            <div class="profile-avatar">
+                                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="profile-image">
+                                    <defs>
+                                        <linearGradient id="avatarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#00ffff;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#ff00ff;stop-opacity:1" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="60" cy="60" r="58" fill="url(#avatarGradient)" opacity="0.2"/>
+                                    <circle cx="60" cy="60" r="56" fill="none" stroke="url(#avatarGradient)" stroke-width="2"/>
+                                    <text x="60" y="70" font-family="Orbitron" font-size="36" font-weight="bold" text-anchor="middle" fill="white">JSG</text>
+                                    <text x="60" y="90" font-family="Share Tech Mono" font-size="10" text-anchor="middle" fill="#00ffff">AI CREATIVE</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="image-overlay"></div>
+                        <div class="scan-line"></div>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">CREATIVITY</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">AI MASTERY</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">INNOVATION</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-info">
+                    <div class="info-grid">
+                        <div class="info-item morphing-card">
+                            <span class="info-label">NAME</span>
+                            <span class="info-value">전서기 (Jeon Seogi)</span>
+                        </div>
+                        <div class="info-item morphing-card">
+                            <span class="info-label">BIRTH</span>
+                            <span class="info-value">1994.02.13</span>
+                        </div>
+                        <div class="info-item morphing-card">
+                            <span class="info-label">LOCATION</span>
+                            <span class="info-value">Seoul, Korea</span>
+                        </div>
+                        <div class="info-item morphing-card">
+                            <span class="info-label">EMAIL</span>
+                            <span class="info-value">jsg5080@gmail.com</span>
+                        </div>
+                        <div class="info-item morphing-card">
+                            <span class="info-label">PHONE</span>
+                            <span class="info-value">010-2000-6637</span>
+                        </div>
+                        <div class="info-item morphing-card">
+                            <span class="info-label">STATUS</span>
+                            <span class="info-value pulse-text">READY TO CREATE</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bio-text">
+                        <p class="bio-paragraph">
+                            <span class="highlight-gradient">디지털 시대의 연금술사</span>로서, 
+                            AI와 창의성을 융합하여 불가능을 가능으로 만들어갑니다. 
+                            <span class="glow-text">14시간의 몰입</span>과 
+                            <span class="glow-text">100%의 열정</span>으로 
+                            원퍼센트만의 특별한 가치를 창조합니다.
+                        </p>
+                        <p class="bio-paragraph">
+                            게임 산업에 대한 깊은 이해와 트렌드 분석 능력, 
+                            그리고 최첨단 AI 기술을 결합하여 
+                            <span class="rainbow-text">차원이 다른 마케팅 콘텐츠</span>를 제작합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills-section">
+        <div class="section-header">
+            <h2 class="section-title matrix-text">SKILL MATRIX</h2>
+        </div>
+        
+        <div class="skills-container">
+            <!-- AI Skills Hexagon Grid -->
+            <div class="hexagon-grid">
+                <div class="hex-row">
+                    <div class="hexagon" data-skill="Kling">
+                        <div class="hex-content">
+                            <span class="hex-icon">🎬</span>
+                            <span class="hex-label">Kling</span>
+                            <span class="hex-level">95%</span>
+                        </div>
+                    </div>
+                    <div class="hexagon" data-skill="Midjourney">
+                        <div class="hex-content">
+                            <span class="hex-icon">🎨</span>
+                            <span class="hex-label">Midjourney</span>
+                            <span class="hex-level">90%</span>
+                        </div>
+                    </div>
+                    <div class="hexagon" data-skill="Hailuo">
+                        <div class="hex-content">
+                            <span class="hex-icon">🌊</span>
+                            <span class="hex-label">Hailuo</span>
+                            <span class="hex-level">88%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hex-row">
+                    <div class="hexagon" data-skill="Python">
+                        <div class="hex-content">
+                            <span class="hex-icon">🐍</span>
+                            <span class="hex-label">Python</span>
+                            <span class="hex-level">92%</span>
+                        </div>
+                    </div>
+                    <div class="hexagon" data-skill="Claude MCP">
+                        <div class="hex-content">
+                            <span class="hex-icon">🤖</span>
+                            <span class="hex-label">Claude MCP</span>
+                            <span class="hex-level">100%</span>
+                        </div>
+                    </div>
+                    <div class="hexagon" data-skill="LangChain">
+                        <div class="hex-content">
+                            <span class="hex-icon">⛓️</span>
+                            <span class="hex-label">LangChain</span>
+                            <span class="hex-level">85%</span>
+                        </div>
+                    </div>
+                    <div class="hexagon" data-skill="Flux">
+                        <div class="hex-content">
+                            <span class="hex-icon">✨</span>
+                            <span class="hex-label">Flux</span>
+                            <span class="hex-level">87%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hex-row">
+                    <div class="hexagon" data-skill="PyTorch">
+                        <div class="hex-content">
+                            <span class="hex-icon">🔥</span>
+                            <span class="hex-label">PyTorch</span>
+                            <span class="hex-level">83%</span>
+                        </div>
+                    </div>
+                    <div class="hexagon" data-skill="Docker">
+                        <div class="hex-content">
+                            <span class="hex-icon">🐳</span>
+                            <span class="hex-label">Docker</span>
+                            <span class="hex-level">80%</span>
+                        </div>
+                    </div>
+                    <div class="hexagon" data-skill="AWS">
+                        <div class="hex-content">
+                            <span class="hex-icon">☁️</span>
+                            <span class="hex-label">AWS</span>
+                            <span class="hex-level">78%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Skill Categories with Animated Bars -->
+            <div class="skill-categories">
+                <div class="category-card liquid-card">
+                    <h3 class="category-title">AI VIDEO CREATION</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">
+                            <span class="skill-name">Kling AI</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress lava-fill" data-percent="95"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Hailuo</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress lava-fill" data-percent="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Runway ML</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress lava-fill" data-percent="82"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-card liquid-card">
+                    <h3 class="category-title">AI DEVELOPMENT</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">
+                            <span class="skill-name">Claude API & MCP</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress electric-fill" data-percent="100"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">LangChain</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress electric-fill" data-percent="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">RAG Systems</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress electric-fill" data-percent="90"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-card liquid-card">
+                    <h3 class="category-title">CREATIVE TOOLS</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">
+                            <span class="skill-name">Midjourney</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress plasma-fill" data-percent="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Flux</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress plasma-fill" data-percent="87"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">SNS Viral Marketing</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress plasma-fill" data-percent="93"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="section experience-section">
+        <div class="section-header">
+            <h2 class="section-title chrome-text">EXPERIENCE TIMELINE</h2>
+        </div>
+        
+        <div class="timeline-container">
+            <div class="timeline-line">
+                <div class="timeline-pulse"></div>
+            </div>
+            
+            <div class="timeline-item left" data-year="2025">
+                <div class="timeline-content morphing-box">
+                    <h3 class="timeline-title">AI+X 융복합 인재 양성 과정</h3>
+                    <p class="timeline-date">2025.02 - 2025.07</p>
+                    <p class="timeline-desc">
+                        Python, Machine Learning, Deep Learning, LLM 마스터<br>
+                        <span class="achievement">✨ 출석률 100% 달성</span>
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PyTorch</span>
+                        <span class="tag">LLM</span>
+                        <span class="tag">RAG</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item right" data-year="2020">
+                <div class="timeline-content morphing-box">
+                    <h3 class="timeline-title">영상편집 전문과정</h3>
+                    <p class="timeline-date">2019.12 - 2020.06</p>
+                    <p class="timeline-desc">
+                        방송영상편집 & 모션그래픽 전문 교육 수료<br>
+                        영상 제작의 기초부터 고급 기술까지 습득
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="tag">Premiere Pro</span>
+                        <span class="tag">After Effects</span>
+                        <span class="tag">Motion Graphics</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item left" data-year="2019">
+                <div class="timeline-content morphing-box">
+                    <h3 class="timeline-title">보라카이 여행사 가이드</h3>
+                    <p class="timeline-date">2016.03 - 2019.02</p>
+                    <p class="timeline-desc">
+                        한국인 관광객 투어 가이드<br>
+                        <span class="achievement">🌟 "카피바라 같다"는 극찬</span><br>
+                        <span class="achievement">💬 탁월한 커뮤니케이션 능력 인정</span>
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="tag">Communication</span>
+                        <span class="tag">Leadership</span>
+                        <span class="tag">Service</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item right" data-year="2016">
+                <div class="timeline-content morphing-box">
+                    <h3 class="timeline-title">유한대학교 컴퓨터공학과</h3>
+                    <p class="timeline-date">2012.03 - 2016.02</p>
+                    <p class="timeline-desc">
+                        컴퓨터공학 전공으로 프로그래밍 기초 확립<br>
+                        알고리즘과 데이터 구조 심화 학습
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="tag">Computer Science</span>
+                        <span class="tag">Programming</span>
+                        <span class="tag">Algorithms</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item left" data-year="2015">
+                <div class="timeline-content morphing-box">
+                    <h3 class="timeline-title">육군 병장 만기전역</h3>
+                    <p class="timeline-date">2014.01 - 2015.10</p>
+                    <p class="timeline-desc">
+                        21개월 군복무 성실히 완수<br>
+                        책임감과 인내력 함양
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="tag">Leadership</span>
+                        <span class="tag">Discipline</span>
+                        <span class="tag">Teamwork</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Showcase Section -->
+    <section id="ai-showcase" class="section ai-showcase-section">
+        <div class="section-header">
+            <h2 class="section-title hologram-text">AI CREATIONS SHOWCASE</h2>
+        </div>
+        
+        <div class="showcase-grid">
+            <div class="showcase-item vortex-card">
+                <div class="showcase-icon">🎬</div>
+                <h3 class="showcase-title">AI Video Production</h3>
+                <p class="showcase-desc">
+                    Kling AI로 제작한 초현실적 영상들<br>
+                    SNS 바이럴 최적화 콘텐츠
+                </p>
+                <div class="showcase-metrics">
+                    <span class="metric">50+ Projects</span>
+                    <span class="metric">1M+ Views</span>
+                </div>
+            </div>
+            
+            <div class="showcase-item vortex-card">
+                <div class="showcase-icon">🎨</div>
+                <h3 class="showcase-title">AI Art Generation</h3>
+                <p class="showcase-desc">
+                    Midjourney & Flux로 창조한<br>
+                    차원이 다른 비주얼 아트
+                </p>
+                <div class="showcase-metrics">
+                    <span class="metric">200+ Artworks</span>
+                    <span class="metric">95% Satisfaction</span>
+                </div>
+            </div>
+            
+            <div class="showcase-item vortex-card">
+                <div class="showcase-icon">🤖</div>
+                <h3 class="showcase-title">LLM Solutions</h3>
+                <p class="showcase-desc">
+                    Claude MCP 완벽 마스터<br>
+                    RAG 기반 지능형 시스템 구축
+                </p>
+                <div class="showcase-metrics">
+                    <span class="metric">10+ Systems</span>
+                    <span class="metric">99.9% Accuracy</span>
+                </div>
+            </div>
+            
+            <div class="showcase-item vortex-card">
+                <div class="showcase-icon">🎮</div>
+                <h3 class="showcase-title">Game Marketing</h3>
+                <p class="showcase-desc">
+                    게임 산업 특화 마케팅 콘텐츠<br>
+                    트렌드 분석 기반 전략 수립
+                </p>
+                <div class="showcase-metrics">
+                    <span class="metric">Industry Expert</span>
+                    <span class="metric">Trend Setter</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ai-demo-container">
+            <div class="demo-screen">
+                <div class="demo-header">
+                    <span class="demo-title">LIVE AI GENERATION</span>
+                    <div class="demo-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">ACTIVE</span>
+                    </div>
+                </div>
+                <div class="demo-content">
+                    <canvas id="ai-visualization"></canvas>
+                </div>
+                <div class="demo-controls">
+                    <button class="demo-btn" onclick="changeVisualization('particles')">Particles</button>
+                    <button class="demo-btn" onclick="changeVisualization('waves')">Waves</button>
+                    <button class="demo-btn" onclick="changeVisualization('neural')">Neural Net</button>
+                    <button class="demo-btn" onclick="changeVisualization('fractal')">Fractal</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="section-header">
+            <h2 class="section-title quantum-text">QUANTUM CONNECT</h2>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-card holographic-card">
+                <div class="contact-info">
+                    <h3 class="contact-title">Let's Create The Future Together</h3>
+                    <p class="contact-subtitle">
+                        원퍼센트의 특별한 가치를 함께 만들어갈<br>
+                        창의적 파트너를 찾고 계신가요?
+                    </p>
+                    
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <a href="mailto:jsg5080@gmail.com" class="contact-link">jsg5080@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📱</span>
+                            <a href="tel:010-2000-6637" class="contact-link">010-2000-6637</a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span class="contact-text">Seoul, South Korea</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-cta">
+                        <button class="plasma-button" onclick="initiateContact()">
+                            <span class="btn-text">INITIATE CONTACT</span>
+                            <div class="btn-energy"></div>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="contact-visual">
+                    <div class="orbital-system">
+                        <div class="orbit orbit-1">
+                            <div class="orbital-object">AI</div>
+                        </div>
+                        <div class="orbit orbit-2">
+                            <div class="orbital-object">VIDEO</div>
+                        </div>
+                        <div class="orbit orbit-3">
+                            <div class="orbital-object">CREATIVE</div>
+                        </div>
+                        <div class="central-core">
+                            <span>JSG</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="final-message">
+                <p class="message-text glowing-text">
+                    "14시간의 몰입, 100%의 열정으로<br>
+                    <span class="rainbow-text-animated">원퍼센트의 1%를 만들어가겠습니다</span>"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text">© 2025 전서기 | Crafted with AI & Passion</p>
+            <div class="footer-tech">
+                <span class="tech-badge">Powered by</span>
+                <span class="tech-badge">Pure CSS Magic</span>
+                <span class="tech-badge">Vanilla JS</span>
+                <span class="tech-badge">Creative Algorithms</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="particles.js"></script>
+    <script src="animations.js"></script>
+    <script src="interactions.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

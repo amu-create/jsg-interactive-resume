@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Compatibility Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #0a0a0a;
+            color: #0ff;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #0ff;
+            border-radius: 5px;
+        }
+        .pass { background: rgba(0, 255, 0, 0.1); border-color: #0f0; }
+        .fail { background: rgba(255, 0, 0, 0.1); border-color: #f00; }
+    </style>
+</head>
+<body>
+    <h1>Browser Compatibility Test</h1>
+    <div id="results"></div>
+    
+    <script>
+        const tests = [
+            {
+                name: 'ES6 Support',
+                test: () => {
+                    try {
+                        eval('const a = 1; let b = 2; (() => {}); `template`');
+                        return true;
+                    } catch { return false; }
+                }
+            },
+            {
+                name: 'CSS Grid',
+                test: () => CSS.supports('display', 'grid')
+            },
+            {
+                name: 'CSS Custom Properties',
+                test: () => CSS.supports('--test', 'value')
+            },
+            {
+                name: 'Canvas API',
+                test: () => !!document.createElement('canvas').getContext
+            },
+            {
+                name: 'RequestAnimationFrame',
+                test: () => !!window.requestAnimationFrame
+            },
+            {
+                name: 'IntersectionObserver',
+                test: () => 'IntersectionObserver' in window
+            },
+            {
+                name: 'CSS Transform 3D',
+                test: () => CSS.supports('transform', 'perspective(1px)')
+            },
+            {
+                name: 'Local Storage',
+                test: () => {
+                    try {
+                        localStorage.setItem('test', 'test');
+                        localStorage.removeItem('test');
+                        return true;
+                    } catch { return false; }
+                }
+            }
+        ];
+        
+        const results = document.getElementById('results');
+        let allPass = true;
+        
+        tests.forEach(test => {
+            const pass = test.test();
+            allPass = allPass && pass;
+            
+            const div = document.createElement('div');
+            div.className = `test-result ${pass ? 'pass' : 'fail'}`;
+            div.innerHTML = `
+                <strong>${test.name}:</strong> ${pass ? '✅ PASS' : '❌ FAIL'}
+            `;
+            results.appendChild(div);
+        });
+        
+        const summary = document.createElement('div');
+        summary.style.marginTop = '20px';
+        summary.style.fontSize = '1.2em';
+        summary.innerHTML = allPass ? 
+            '<strong style="color: #0f0">✅ 모든 테스트 통과! 이력서가 정상 작동합니다.</strong>' :
+            '<strong style="color: #f00">⚠️ 일부 기능이 지원되지 않을 수 있습니다. 최신 브라우저를 사용해주세요.</strong>';
+        results.appendChild(summary);
+        
+        // Browser info
+        const browserInfo = document.createElement('div');
+        browserInfo.style.marginTop = '20px';
+        browserInfo.innerHTML = `
+            <h3>Browser Information:</h3>
+            <p>User Agent: ${navigator.userAgent}</p>
+            <p>Platform: ${navigator.platform}</p>
+            <p>Language: ${navigator.language}</p>
+        `;
+        results.appendChild(browserInfo);
+    </script>
+</body>
+</html>
